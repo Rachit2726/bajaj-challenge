@@ -16,7 +16,6 @@ public class WebhookService {
 
     public void startProcess() {
         try {
-            // Step 1: Generate webhook
             String url = "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA";
 
             WebhookRequest request = new WebhookRequest(
@@ -38,7 +37,6 @@ public class WebhookService {
             System.out.println("✅ Webhook generated: " + webhookResponse.getWebhook());
             System.out.println("✅ Access Token: " + webhookResponse.getAccessToken());
 
-            // Step 2: Submit final query (Q1 in your case)
             submitSolution(webhookResponse.getWebhook(), webhookResponse.getAccessToken());
 
         } catch (Exception e) {
